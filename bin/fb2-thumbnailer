@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+import sys, zipfile, base64, re
+
+if len(sys.argv) < 3:
+    sys.exit(1)
+
+inp = sys.argv[1]
+out = sys.argv[2]
+
+try:
+    if zipfile.is_zipfile(inp):
+        with zipfile.ZipFile(inp, 'r') as z:
+            fb2_files = [f for f in z.namelist() if f.lower().endswith('.fb2')]
+            if not fb2_files:
+                sys.exit(1)
+            data = z.read(fb2_files[0]).decode('utf-8', errors='ignore')
+    else:
+        with open(inp, 'r', encoding='utf-8', errors='ignore') as f:
+            data = f.read()
+
+    m_cover = re.search(r'<coverpage>.*?href=["\']#([^"\']+)["\']', data, re.S | re.I)
+    if m_cover:
+        cover_id = re.escape(m_cover.group(1))
+        m_bin = re.search(rf'<binary[^>]*id=["\']{cover_id}["\'][^>]*>(.*?)</binary>', data, re.S | re.I)
+    else:
+        m_bin = re.search(r'<binary[^>]*content-type=["\']image/[^"\']+["\'][^>]*>(.*?)</binary>', data, re.S | re.I)
+
+    if not m_bin:
+        sys.exit(1)
+
+    img_bytes = base64.b64decode(re.sub(r'\s+', '', m_bin.group(1)))
+    with open(out, 'wb') as f:
+        f.write(img_bytes)
+except Exception:
+    sys.exit(1)

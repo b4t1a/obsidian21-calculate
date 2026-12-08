@@ -1,0 +1,2 @@
+#!/bin/sh
+QT_SCALE_FACTOR=0.85 cr3 "$@"

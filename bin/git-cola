@@ -1,0 +1,2 @@
+#!/bin/sh
+PYTHONPATH="$HOME/.local/share/no-numpy${PYTHONPATH:+:$PYTHONPATH}" exec /usr/bin/git-cola "$@"

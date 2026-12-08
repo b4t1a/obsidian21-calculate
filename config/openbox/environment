@@ -1,0 +1,16 @@
+#
+# Set system-wide environment variables here for Openbox
+# User-specific variables should be placed in $HOME/.config/openbox/environment
+#
+
+# To set your language for displaying messages and time/date formats, use the following:
+#LANG=en_CA.UTF8
+
+# To set your keyboard layout, you need to modify your X config:
+# http://www.google.com/search?q=how+to+set+keyboard+layout+xorg
+export QT_QPA_PLATFORMTHEME=gtk3
+export XCURSOR_THEME=LyraX-cursors
+export XCURSOR_SIZE=24
+export TERMINAL=konsole
+export PATH="$HOME/.local/bin:$PATH"
+export NO_AT_BRIDGE=1

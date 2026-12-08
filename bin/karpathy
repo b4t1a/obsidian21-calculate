@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+cd /media/Data-SSD/karpathy_ai || exit 1
+PROMPT="${*:-Once upon a time in Arkhangelsk, an old laptop from 2007 woke up}"
+TMP_OUT=$(mktemp)
+~/.local/bin/karpathy_run /media/Data-SSD/karpathy_ai/stories42M.bin -t 0.8 -n 160 -i "$PROMPT" | tee "$TMP_OUT"
+echo -e "\n\033[1;36m--- ПЕРЕВОД НА РУССКИЙ ---\033[0m"
+python3 -c '
+import sys, json, urllib.parse, urllib.request
+txt = open(sys.argv.pop(), encoding="utf-8", errors="ignore").read().strip()
+q = urllib.parse.quote(txt)
+host = "translate" + chr(46) + "googleapis" + chr(46) + "com"
+url = f"https://{host}/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&q={q}"
+req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+data = json.loads(urllib.request.urlopen(req, timeout=10).read().decode("utf-8"))
+blocks = next(iter(data))
+print("".join(str(next(iter(seg))) for seg in blocks if isinstance(seg, list) and seg and next(iter(seg))))
+' "$TMP_OUT"
+rm -f "$TMP_OUT"

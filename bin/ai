@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+MODEL="/media/Data-SSD/karpathy_ai/qwen2.5-0.5b-ru.gguf"
+SYS="Ты бортовой помощник компьютера на Void Linux. Отвечай строго кириллицей на чистом русском языке, без китайских иероглифов, кратко и понятно."
+if [ $# -gt 0 ]; then
+    ~/.local/bin/llama-cli -m "$MODEL" -t 2 -c 1024 -n 220 --temp 0.5 --single-turn --no-display-prompt -sys "$SYS" -p "$*" 2>/dev/null
+    echo ""
+else
+    echo "🤖 Локальный бортовой нейро-мозг Qwen2.5-0.5B (офлайн, 2 ядра). Пиши вопрос (выход: /exit или Ctrl+C):"
+    ~/.local/bin/llama-cli -m "$MODEL" -t 2 -c 1024 --temp 0.5 -sys "$SYS" 2>/dev/null
+fi

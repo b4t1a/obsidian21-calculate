@@ -1,0 +1,46 @@
+#!/bin/sh
+
+# 1. Экран, раскладка и обои
+setxkbmap -layout "us,ru" -option "" -option "grp:rctrl_toggle"
+# feh --bg-fill ~/Pictures/wallpaper.jpg &
+# nitrogen --restore &
+
+# 2. Композитор и горячие клавиши
+pgrep -x picom >/dev/null || picom -b &
+pgrep -x sxhkd >/dev/null || sxhkd &
+
+# 3. Обе панели tint2
+killall -q tint2
+sleep 0.3
+tint2 -c ~/.config/tint2/tint2rc >/dev/null 2>&1 &
+tint2 -c ~/.config/tint2/tint2rc_void >/dev/null 2>&1 &
+
+# 4. Системные апплеты, поликит и звук
+pgrep -x lxqt-policykit-agent >/dev/null || lxqt-policykit-agent &
+pgrep -x lxqt-notificationd >/dev/null || NO_AT_BRIDGE=1 lxqt-notificationd &
+pgrep -x nm-applet >/dev/null || nm-applet &
+pgrep -x blueman-applet >/dev/null || blueman-applet &
+pgrep -x mpd >/dev/null || mpd &
+
+# Фикс Bluetooth-колонки BY 443-059 и аудио-вотчдог
+(sleep 3 && ~/.local/bin/bt_speaker_fix.sh) &
+pgrep -f audio_watchdog.sh >/dev/null || ~/.local/bin/audio_watchdog.sh &
+
+# 5. Стражи и фоновые помощники
+~/.local/bin/ukrotitel_toggle.sh --start
+
+# 6. Десклеты (стартуют с задержкой после отрисовки панелей и picom)
+(
+  sleep 2
+  pgrep -f clock_cal_desklet.py >/dev/null || ~/.local/bin/clock_cal_desklet.py &
+  pgrep -f info_desklet.py >/dev/null || ~/.local/bin/info_desklet.py &
+  pgrep -f weather_desklet.py >/dev/null || ~/.local/bin/weather_desklet.py &
+  pgrep -f mpd_desklet.py >/dev/null || ~/.local/bin/mpd_desklet.py &
+  pgrep -f pulse_desklet.py >/dev/null || ~/.local/bin/pulse_desklet.py &
+  pgrep -f logs_desklet.py >/dev/null || ~/.local/bin/logs_desklet.py &
+  pgrep -f dock_desklet.py >/dev/null || setsid -f ~/.local/bin/dock_desklet.py >/dev/null 2>&1
+) &
+setsid -f python3 /home/aaw/.local/bin/mpd_artist_art.py </dev/null >/dev/null 2>&1
+~/.fehbg &
+setxkbmap -layout "us,ru" -option "grp:rctrl_toggle,grp:led_scroll" &
+~/.local/bin/ussm_power.py --daemon &

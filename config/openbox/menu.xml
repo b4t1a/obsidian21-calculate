@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu xmlns="http://openbox.org">
+
+<menu id="apps-menu" label="Приложения" execute="openbox-menu lxde-applications.menu" />
+
+<menu id="root-menu" label="Openbox 3">
+  <item label="Терминал">
+    <action name="Execute"><command>konsole</command></action>
+  </item>
+  <item label="Браузер">
+    <action name="Execute"><command>google-chrome-stable</command></action>
+  </item>
+  <item label="Thunar">
+    <action name="Execute"><command>thunar</command></action>
+  </item>
+  <item label="Файлы">
+    <action name="Execute"><command>pcmanfm-qt</command></action>
+  </item>
+  <separator />
+  <menu id="apps-menu" />
+  <separator />
+  <item label="Настройки Openbox">
+    <action name="Execute"><command>obconf</command></action>
+  </item>
+  <item label="Перечитать конфиг">
+    <action name="Reconfigure" />
+  </item>
+  <separator />
+  <item label="Выход">
+    <action name="Exit"><prompt>yes</prompt></action>
+  </item>
+</menu>
+
+</openbox_menu>

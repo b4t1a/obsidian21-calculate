@@ -1,0 +1,2 @@
+#!/bin/sh
+exec ~/src/mtkclient/.venv/bin/python ~/src/mtkclient/mtk.py "$@"
