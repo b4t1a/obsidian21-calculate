@@ -193,7 +193,7 @@ class DockDesklet(Gtk.Window):
         scr = self.get_screen()
         sw, sh = scr.get_width(), scr.get_height()
         w, h = self.get_size()
-        self.move(max(10, (sw - w) // 2), max(10, sh - h - 8))
+        self.move(max(10, (sw - w) // 2), max(10, sh - h - 16))
 
     def rebuild(self):
         for child in self.box.get_children():

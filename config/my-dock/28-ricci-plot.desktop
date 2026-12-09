@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Графики и Поток Риччи
+Exec=python3 /home/aaw/.local/bin/ussm_plot.py
+Icon=/home/aaw/.local/share/icons/ricci_flows.png

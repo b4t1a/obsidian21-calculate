@@ -140,6 +140,7 @@ def build_markup():
                 "<span foreground='#ffffff' weight='bold'>• Топ нагрузки CPU:</span>",
         f"<span foreground='#e6eaee'>{top_s}</span>",
                 f"<span foreground='#e6eaee'>🌡 CPU: <b>{c_t}</b> | GPU: <b>{g_t}</b> | SSD: <b>{s_t}</b></span>",
+        __import__("subprocess").check_output(["/home/aaw/.local/bin/quant_impulse.py"], text=True).strip(),
         f"<span foreground='#e6eaee'>💾 ТРЮМ: Корень диска -> <b>{disk_s}</b></span>",
                 "<span foreground='#7dcfff' weight='bold'>🌐 Активные сетевые порты:</span>",
         f"<span foreground='#e6eaee'>{net_s}</span>",

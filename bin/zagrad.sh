@@ -29,7 +29,7 @@ def collect_data():
     events = []
     try:
         log_txt = subprocess.check_output(
-            "sudo -n /usr/bin/grep 'IPTABLES BLOCK' /var/log/messages",
+            "/bin/grep -a 'IPTABLES BLOCK:' /var/log/messages | /bin/tail -n 150",
             shell=True, stderr=subprocess.DEVNULL
         ).decode("utf-8", errors="ignore")
         for line in log_txt.splitlines():

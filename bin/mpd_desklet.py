@@ -208,7 +208,7 @@ class MpdDesklet(Gtk.Window):
         mon = screen.get_primary_monitor()
         geom = screen.get_monitor_workarea(mon)
         w, h = self.get_size()
-        self.move(30, geom.y + geom.height - h - 52)
+        self.move(30, geom.y + geom.height - h - 60)
 
         t = threading.Thread(target=self.bg_loop, daemon=True)
         t.start()

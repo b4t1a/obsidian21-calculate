@@ -29,7 +29,7 @@ try:
         elif mag >= 1.5 and any(k in place.lower() for k in VOLC_KEYS):
             volc_events.append((mag, dt_s, html.escape(place)))
 
-    ys_max = max((x for x in ys_events), default=0.0)
+    ys_max = max((x[0] for x in ys_events), default=0.0)
     if ys_max >= 4.0:
         ys_short = f"Йеллоустоун: M{ys_max:.1f}!"
         col = "#ff5555"
