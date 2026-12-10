@@ -133,6 +133,8 @@ class DockDesklet(Gtk.Window):
         self.set_skip_pager_hint(True)
         self.set_keep_below(True)
         self.set_type_hint(Gdk.WindowTypeHint.DOCK)
+        self.stick()
+        self.connect("realize", lambda w: w.stick())
         self.connect("delete-event", lambda w, e: True)
 
         scr = self.get_screen()
