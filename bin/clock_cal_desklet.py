@@ -225,7 +225,7 @@ class UssmClockCalDesklet(Gtk.Window):
         w, h = self.get_size()
         self.move(geom.x + geom.width - w - 24, geom.y + 18)
 
-        GLib.timeout_add(125, self.on_tick)
+        GLib.timeout_add(1000, self.on_tick)
 
         self.connect("size-allocate", self.on_size_alloc)
 

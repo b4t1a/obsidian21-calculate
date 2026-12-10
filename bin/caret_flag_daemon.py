@@ -83,4 +83,4 @@ while True:
     except Exception:
         pass
 
-    time.sleep(0.025)
+    time.sleep(0.15)

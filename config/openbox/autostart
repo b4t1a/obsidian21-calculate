@@ -20,11 +20,13 @@ pgrep -x lxqt-policykit-agent >/dev/null || lxqt-policykit-agent &
 pgrep -x lxqt-notificationd >/dev/null || NO_AT_BRIDGE=1 lxqt-notificationd &
 pgrep -x nm-applet >/dev/null || nm-applet &
 pgrep -x blueman-applet >/dev/null || blueman-applet &
+# Штатный запуск звукового стека PipeWire
+pgrep -x pipewire >/dev/null || (setsid -f /usr/bin/pipewire >/dev/null 2>&1; sleep 0.4; setsid -f /usr/bin/wireplumber >/dev/null 2>&1; setsid -f /usr/bin/pipewire-pulse >/dev/null 2>&1) &
 pgrep -x mpd >/dev/null || mpd &
 
 # Фикс Bluetooth-колонки BY 443-059 и аудио-вотчдог
 (sleep 3 && ~/.local/bin/bt_speaker_fix.sh) &
-pgrep -f audio_watchdog.sh >/dev/null || ~/.local/bin/audio_watchdog.sh &
+# pgrep -f audio_watchdog.sh >/dev/null || ~/.local/bin/audio_watchdog.sh &
 
 # 5. Стражи и фоновые помощники
 ~/.local/bin/ukrotitel_toggle.sh --start

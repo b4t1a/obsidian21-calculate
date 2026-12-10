@@ -40,9 +40,9 @@ window {
     background-color: rgba(158, 231, 220, 0.14);
 }
 .tab-btn:checked {
-    color: #0f1318;
-    background-color: #9ee7dc;
-    border-color: #9ee7dc;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: #ffffff;
 }
 .log-body {
     font-family: "MesloLGS NF", "Meslo LG S", monospace;

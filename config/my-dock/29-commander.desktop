@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Виджет-командер
+Exec=python3 /home/aaw/.local/bin/widget_commander.py
+Icon=utilities-system-monitor
+Terminal=false

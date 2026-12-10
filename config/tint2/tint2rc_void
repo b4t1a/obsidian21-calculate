@@ -166,7 +166,7 @@ button_rclick_command = pkill -USR1 -f "ussm_power.py --daemon"
 # --- CPU Monitor (Obsidian21) ---
 execp = new
 execp_command = ~/.local/bin/cpu_panel.py
-execp_interval = 2
+execp_interval = 5
 execp_has_icon = 0
 execp_cache_icon = 0
 execp_continuous = 0
@@ -180,7 +180,7 @@ execp_background_id = 0
 
 execp = new
 execp_command = ~/.local/bin/vol_panel.sh
-execp_interval = 1
+execp_interval = 4
 execp_has_icon = 0
 execp_cache_icon = 0
 execp_continuous = 0
@@ -196,7 +196,7 @@ execp_tooltip =
 
 execp = new
 execp_command = ~/.local/bin/tint2-genmon.py ~/.local/bin/xkb-flag.sh
-execp_interval = 1
+execp_interval = 4
 execp_has_icon = 1
 execp_cache_icon = 0
 execp_tooltip =
@@ -210,7 +210,7 @@ execp_padding = 2 0
 #-------------------------------------
 execp = new
 execp_command = ~/.local/bin/tint2-genmon.py ~/.local/bin/cam_guard.sh
-execp_interval = 1
+execp_interval = 4
 execp_has_icon = 1
 execp_cache_icon = 0
 execp_tooltip =
@@ -224,7 +224,7 @@ execp_padding = 2 0
 #-------------------------------------
 execp = new
 execp_command = ~/.local/bin/tint2-genmon.py ~/.local/bin/mic_guard.sh
-execp_interval = 1
+execp_interval = 4
 execp_has_icon = 1
 execp_cache_icon = 0
 execp_tooltip =
