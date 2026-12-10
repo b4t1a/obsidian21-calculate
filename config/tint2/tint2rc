@@ -19,14 +19,14 @@ background_color = #21252b 80
 border_color = #000000 0
 
 #--- Panel ---
-panel_items = LTBC
-panel_size = 100% 42
+panel_items = LTBP
+panel_size = 96% 42
 panel_margin = 0 0
 panel_padding = 4 4 4
 panel_background_id = 1
 wm_menu = 1
 panel_dock = 0
-panel_position = center left vertical
+panel_position = bottom left vertical
 panel_layer = top
 panel_monitor = all
 strut_policy = follow_size
@@ -87,3 +87,13 @@ taskbar_name_active_background_id = 2
 taskbar_name_font = MesloLGS NF Bold 9
 taskbar_name_font_color = #9aa5b1 100
 taskbar_name_active_font_color = #ffffff 100
+
+#--- Avatar Button ---
+button = new
+button_icon = /home/aaw/gentoo-logo.png
+button_max_icon_size = 28
+button_tooltip = Командор // ЛКМ: Виджет-командер | ПКМ: Пульт питания
+button_background_id = 0
+button_padding = 2 4
+button_lclick_command = python3 /home/aaw/.local/bin/widget_commander.py
+button_rclick_command = pkill -USR1 -f "ussm_power.py --daemon"
