@@ -1,20 +1,58 @@
 #!/usr/bin/env python3
-import re
-import os, threading, glob, shutil, subprocess, configparser
-from urllib.parse import unquote, urlparse
-import gi
-gi.require_version('Gtk', '3.0')
-gi.require_version('Gdk', '3.0')
+import os, json, subprocess, gi
+gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk, Gdk, GdkPixbuf, GLib
 
-ICON_SIZE = 26
-DOCK_DIR = os.path.expanduser("~/.config/my-dock")
+HOME = os.path.expanduser("~")
+ICONS = f"{HOME}/.local/share/icons"
+CFG_FILE = f"{HOME}/.config/my-dock/groups.json"
+
+DEFAULT_GROUPS = [
+    {"title": "Интернет и Радар", "icon": f"{ICONS}/dock_net.png", "items": [
+        {"name": "Google Chrome", "cmd": "/usr/bin/google-chrome-stable --renderer-process-limit=3 --disable-background-networking --disable-component-update --num-raster-threads=1 --ignore-gpu-blocklist", "key": "chrome"},
+        {"name": "Firefox", "cmd": "nice -n 10 firefox", "key": "firefox"},
+        {"name": "Transmission", "cmd": "transmission-gtk", "key": "transmission"},
+        {"name": "Obsidian Torrents", "cmd": f"{HOME}/.local/bin/obsidian_torrent.py", "key": "obsidian_torrent"},
+        {"name": "Авиа-радар (Вкл/Выкл)", "cmd": f"{HOME}/.local/bin/radar_toggle.sh", "key": "radar"},
+    ]},
+    {"title": "Код и ИИ", "icon": f"{ICONS}/dock_dev.png", "items": [
+        {"name": "Sublime Text", "cmd": "subl", "key": "sublime_text"},
+        {"name": "Терминал (Konsole)", "cmd": "konsole", "key": "konsole"},
+        {"name": "Git Cola", "cmd": "git-cola", "key": "git-cola"},
+        {"name": "USSM AI Чат", "cmd": f"{HOME}/.local/bin/ussm_webapp.py", "key": "ussm_webapp"},
+        {"name": "Бортовой AI", "cmd": f"{HOME}/.local/bin/ussm_local_ai.py", "key": "ussm_local_ai"},
+        {"name": "Portage Monitor", "cmd": f"{HOME}/.local/bin/emerge_desklet.py", "key": "emerge_desklet"},
+        {"name": "Виджет-командер", "cmd": f"python3 {HOME}/.local/bin/widget_commander.py", "key": "widget_commander"},
+    ]},
+    {"title": "Музыка и ТВ", "icon": f"{ICONS}/dock_media.png", "items": [
+        {"name": "Плейлисты MPD", "cmd": f"{HOME}/.local/bin/ussm_mpd_list.py", "key": "ussm_mpd_list"},
+        {"name": "Музыка (Поиск и загрузка)", "cmd": f"{HOME}/.local/bin/obsidian_music.py", "key": "obsidian_music"},
+        {"name": "IPTV Player", "cmd": f"{HOME}/.local/bin/start_tv.sh", "key": "mpv"},
+        {"name": "Телепрограмма EPG", "cmd": f"{HOME}/.local/bin/tv_epg.py", "key": "tv_epg"},
+        {"name": "DFX-Pine (Звук)", "cmd": f"python3 {HOME}/dfx-pine/dfx_gui.py", "key": "dfx_gui"},
+    ]},
+    {"title": "Книги, Офис и Наука", "icon": f"{ICONS}/dock_science.png", "items": [
+        {"name": "CoolReader3", "cmd": "crqt", "key": "crqt"},
+        {"name": "LibreOffice Writer", "cmd": "libreoffice --writer", "key": "soffice"},
+        {"name": "Графики и Поток Риччи", "cmd": f"python3 {HOME}/.local/bin/ussm_plot.py", "key": "ussm_plot"},
+        {"name": "Таблица Менделеева", "cmd": f"python3 {HOME}/.local/bin/mendeleev.py", "key": "mendeleev"},
+        {"name": "Конвертер величин", "cmd": f"python3 {HOME}/.local/bin/converter.py", "key": "converter"},
+        {"name": "Калькулятор USSM", "cmd": f"{HOME}/.local/bin/ussm_calc.py", "key": "ussm_calc"},
+        {"name": "USSM Paint и Обложки", "cmd": f"{HOME}/.local/bin/ussm_paint.py", "key": "ussm_paint"},
+    ]},
+    {"title": "Система и Файлы", "icon": f"{ICONS}/dock_sys.png", "items": [
+        {"name": "Файлы (Thunar)", "cmd": "thunar", "key": "thunar"},
+        {"name": "PCMan Файловый менеджер", "cmd": "pcmanfm", "key": "pcmanfm"},
+        {"name": "Настройки XFCE", "cmd": "xfce4-settings-manager", "key": "xfce4-settings"},
+        {"name": "Очистка ОЗУ", "cmd": f"{HOME}/.local/bin/ram_clean.sh", "key": "ram_clean"},
+        {"name": "Реаниматор борта", "cmd": f"{HOME}/.local/bin/reanimator.py", "key": "reanimator"},
+    ]},
+]
 
 CSS = b"""
 window {
-    background-color: rgba(15, 19, 24, 0.58);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 10px;
+    background-color: transparent;
+    border: none;
 }
 .dock-btn {
     background-color: rgba(255, 255, 255, 0.04);
@@ -50,291 +88,191 @@ tooltip {
     font-family: "MesloLGS NF", "Meslo LG S", monospace;
     font-size: 11px;
 }
+menu {
+    background-color: rgba(15, 19, 24, 0.96);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 4px;
+    font-family: "MesloLGS NF", "Meslo LG S", monospace;
+    font-size: 11px;
+}
+menuitem { padding: 5px 10px; border-radius: 5px; }
+menuitem:hover { background-color: rgba(158, 231, 220, 0.22); }
 """
 
-def reindex_files():
-    files = sorted(glob.glob(os.path.join(DOCK_DIR, "*.desktop")))
-    tmp_list = []
-    for idx, p in enumerate(files, 1):
-        base = os.path.basename(p)
-        clean = re.sub(r"^(\d{2}-)+", "", base)
-        tmp = os.path.join(DOCK_DIR, f"__tmp_{idx:02d}-{clean}")
-        os.rename(p, tmp)
-        tmp_list.append((tmp, os.path.join(DOCK_DIR, f"{idx:02d}-{clean}")))
-    for tmp, dst in tmp_list:
-        os.rename(tmp, dst)
-
-def load_icon(icon_spec, size):
-    if icon_spec and os.path.isfile(icon_spec):
+def load_groups():
+    if os.path.exists(CFG_FILE):
         try:
-            pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(icon_spec, size, size, True)
-            return Gtk.Image.new_from_pixbuf(pb)
+            return json.load(open(CFG_FILE, encoding="utf-8"))
         except Exception:
             pass
-    theme = Gtk.IconTheme.get_default()
-    if icon_spec and theme.has_icon(icon_spec):
-        try:
-            pb = theme.load_icon(icon_spec, size, Gtk.IconLookupFlags.FORCE_SIZE)
-            return Gtk.Image.new_from_pixbuf(pb)
-        except Exception:
-            pass
-    return Gtk.Image.new_from_icon_name("application-x-executable", Gtk.IconSize.LARGE_TOOLBAR)
+    save_groups(DEFAULT_GROUPS)
+    return DEFAULT_GROUPS
 
-def parse_desktop(path):
-    cp = configparser.RawConfigParser()
-    cp.read(path, encoding="utf-8")
-    if "Desktop Entry" not in cp:
-        return None
-    sec = cp["Desktop Entry"]
-    name = sec.get("Name[ru]", sec.get("Name", os.path.basename(path)))
-    icon = sec.get("Icon", "application-x-executable")
-    exe = sec.get("Exec", "")
-    for code in ("%u", "%U", "%f", "%F", "%i", "%c", "%k"):
-        exe = exe.replace(code, "")
-    return name.strip(), icon.strip(), exe.strip()
+def save_groups(data):
+    os.makedirs(os.path.dirname(CFG_FILE), exist_ok=True)
+    json.dump(data, open(CFG_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-def get_running_blob():
+def get_proc_blob():
     chunks = []
-    try:
-        for pid in os.listdir("/proc"):
-            if pid.isdigit():
-                try:
-                    with open(f"/proc/{pid}/cmdline", "rb") as f:
-                        chunks.append(f.read().replace(b"\x00", b" ").decode("utf-8", errors="ignore").lower())
-                except Exception:
-                    pass
-    except Exception:
-        pass
-    blob = "\n".join(chunks)
-    if "thunar" in blob:
-        try:
-            out = subprocess.check_output(["xprop", "-root", "_NET_CLIENT_LIST"], stderr=subprocess.DEVNULL, timeout=1).decode()
-            has_win = False
-            for w in out.split("#", 1)[-1].split(","):
-                w = w.strip()
-                if w.startswith("0x"):
-                    cl = subprocess.check_output(["xprop", "-id", w, "WM_CLASS"], stderr=subprocess.DEVNULL, timeout=1).decode().lower()
-                    if "thunar" in cl:
-                        has_win = True
-                        break
-            if not has_win:
-                blob = blob.replace("thunar", "")
-        except Exception:
-            blob = blob.replace("thunar", "")
-    return blob
-
-def is_cmd_running(cmd, blob):
-    parts = [t for t in cmd.split() if t not in ("env", "python3", "python", "bash", "sh", "setsid", "-f") and not t.startswith("-")]
-    if not parts:
-        return False
-    exe = os.path.basename(parts[0]).lower()
-    if len(exe) < 3:
-        return False
-    return exe in blob
+    for p in os.listdir("/proc"):
+        if p.isdigit():
+            try:
+                chunks.append(open(f"/proc/{p}/cmdline", "rb").read().replace(b"\x00", b" ").decode("utf-8", "ignore").lower())
+            except Exception:
+                pass
+    return "\n".join(chunks)
 
 class DockDesklet(Gtk.Window):
     def __init__(self):
         super().__init__(type=Gtk.WindowType.TOPLEVEL)
         self.set_title("dock-desklet")
         self.set_decorated(False)
-        self.set_deletable(False)
-        self.connect("delete-event", lambda w, e: True)
         self.set_skip_taskbar_hint(True)
         self.set_skip_pager_hint(True)
         self.set_keep_below(True)
-        self.set_type_hint(Gdk.WindowTypeHint.UTILITY)
-        self.stick()
+        self.set_type_hint(Gdk.WindowTypeHint.DOCK)
+        self.connect("delete-event", lambda w, e: True)
 
         scr = self.get_screen()
         vis = scr.get_rgba_visual()
         if vis:
             self.set_visual(vis)
-        self.set_app_paintable(True)
 
         prov = Gtk.CssProvider()
         prov.load_from_data(CSS)
         Gtk.StyleContext.add_provider_for_screen(scr, prov, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
-        self.box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=5)
-        self.box.set_margin_top(7)
+        self.groups = load_groups()
+        self.box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        self.box.set_margin_top(6)
         self.box.set_margin_bottom(7)
-        self.box.set_margin_start(6)
-        self.box.set_margin_end(6)
-        self.add(self.box)
+        self.box.set_margin_start(8)
+        self.box.set_margin_end(8)
 
-        self.drag_dest_set(Gtk.DestDefaults.ALL, [], Gdk.DragAction.COPY)
-        self.drag_dest_add_uri_targets()
-        self.drag_dest_add_text_targets()
-        self.connect("drag-data-received", self.on_drop)
-        self.connect("button-press-event", self.on_drag_win)
-
-        os.makedirs(DOCK_DIR, exist_ok=True)
-        reindex_files()
-        self.rebuild()
-        self.add_events(Gdk.EventMask.ALL_EVENTS_MASK)
-        self.show_all()
-        GLib.timeout_add(400, lambda: (self.reposition_right(), self.update_indicators(), False)[-1])
-        GLib.timeout_add(1500, self.update_indicators)
-
-    def _apply_blob(self, blob):
-        for cmd, dot in getattr(self, "indicators", []):
-            ctx = dot.get_style_context()
-            if is_cmd_running(cmd, blob):
-                ctx.add_class("dock-dot-on")
-            else:
-                ctx.remove_class("dock-dot-on")
-        return False
-
-    def update_indicators(self):
-        threading.Thread(target=lambda: GLib.idle_add(self._apply_blob, get_running_blob()), daemon=True).start()
-        return True
-
-    def reposition_right(self):
-        scr = self.get_screen()
-        sw, sh = scr.get_width(), scr.get_height()
-        w, h = self.get_size()
-        self.move(max(10, (sw - w) // 2), max(10, sh - h - 16))
-
-    def rebuild(self):
-        for child in self.box.get_children():
-            self.box.remove(child)
-
-        files = sorted(glob.glob(os.path.join(DOCK_DIR, "*.desktop")))
-        self.indicators = []
-        for idx, path in enumerate(files):
-            parsed = parse_desktop(path)
-            if not parsed:
-                continue
-            name, icon, cmd = parsed
+        self.dots = []
+        for idx, grp in enumerate(self.groups):
             col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
-            col.set_valign(Gtk.Align.END)
-
             btn = Gtk.Button()
-            btn.set_can_focus(False)
             btn.get_style_context().add_class("dock-btn")
-            pb_n = load_icon(icon, ICON_SIZE).get_pixbuf()
-            pb_z = load_icon(icon, 38).get_pixbuf()
-            btn.set_image(Gtk.Image.new_from_pixbuf(pb_n) if pb_n else load_icon(icon, ICON_SIZE))
-            btn.set_tooltip_text(f"{name}\n(ПКМ — порядок / иконка / убрать)")
-            btn.connect("clicked", lambda _, c=cmd: (subprocess.Popen(c, shell=True, start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL), GLib.timeout_add(900, self.update_indicators)))
-            btn.connect("button-press-event", self.on_item_rclick, idx, files, name)
-            btn.connect("enter-notify-event", lambda b, e, pz=pb_z, ic=icon: (b.set_image(Gtk.Image.new_from_pixbuf(pz) if pz else load_icon(ic, 38)), GLib.idle_add(self.reposition_right), False)[-1])
-            btn.connect("leave-notify-event", lambda b, e, pn=pb_n, ic=icon: (b.set_image(Gtk.Image.new_from_pixbuf(pn) if pn else load_icon(ic, ICON_SIZE)), GLib.idle_add(self.reposition_right), False)[-1])
+            btn.set_tooltip_text(grp["title"])
+            pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(grp["icon"], 34, 34, True)
+            btn.add(Gtk.Image.new_from_pixbuf(pb))
+            btn.connect("clicked", self.on_group_click, idx)
 
             dot = Gtk.Box()
             dot.set_halign(Gtk.Align.CENTER)
             dot.get_style_context().add_class("dock-dot")
-            self.indicators.append((cmd, dot))
-
             col.pack_start(btn, False, False, 0)
             col.pack_start(dot, False, False, 0)
             self.box.pack_start(col, False, False, 0)
+            self.dots.append((dot, idx))
 
-        add_btn = Gtk.Button(label="+")
-        add_btn.set_can_focus(False)
-        add_btn.get_style_context().add_class("dock-btn")
-        add_btn.set_tooltip_text("Добавить программу в док\n(или перетащите ярлык сюда)")
-        add_btn.connect("clicked", self.on_add_dialog)
-        self.box.show_all()
-        self.box.pack_start(add_btn, False, False, 0)
-        self.box.show_all()
-        self.resize(1, 1)
-        self.reposition_right()
+        self.add(self.box)
+        self.connect("size-allocate", self.reposition)
+        self.show_all()
+        self.update_dots()
+        GLib.timeout_add_seconds(3, self.update_dots)
 
-    def move_item(self, files, idx, delta):
-        target = idx + delta
-        if 0 <= target < len(files):
-            files[idx], files[target] = files[target], files[idx]
-            tmp_map = []
-            for i, p in enumerate(files, 1):
-                clean = re.sub(r"^(\d{2}-)+", "", os.path.basename(p))
-                tmp = os.path.join(DOCK_DIR, f"__swp_{i:02d}-{clean}")
-                os.rename(p, tmp)
-                tmp_map.append((tmp, os.path.join(DOCK_DIR, f"{i:02d}-{clean}")))
-            for tmp, dst in tmp_map:
-                os.rename(tmp, dst)
-            self.rebuild()
+    def reposition(self, *_):
+        scr = self.get_screen()
+        sw, sh = scr.get_width(), scr.get_height()
+        w, h = self.get_size()
+        x = min(sw - w - 24, (sw - w) // 2 + 15)
+        self.move(max(10, x), max(10, sh - h - 16))
 
-    def on_change_icon(self, path):
-        dlg = Gtk.FileChooserDialog(title="Выберите новую иконку (PNG / SVG)", parent=self, action=Gtk.FileChooserAction.OPEN)
-        dlg.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OPEN, Gtk.ResponseType.OK)
-        dlg.set_current_folder(os.path.expanduser("~"))
-        flt = Gtk.FileFilter()
-        flt.set_name("Изображения (PNG, SVG, ICO)")
-        flt.add_pattern("*.png")
-        flt.add_pattern("*.svg")
-        flt.add_pattern("*.ico")
-        dlg.add_filter(flt)
-        if dlg.run() == Gtk.ResponseType.OK:
-            new_ico = dlg.get_filename()
-            cp = configparser.RawConfigParser()
-            cp.optionxform = str
-            cp.read(path, encoding="utf-8")
-            if "Desktop Entry" in cp:
-                cp["Desktop Entry"]["Icon"] = new_ico
-                with open(path, "w", encoding="utf-8") as f:
-                    cp.write(f, space_around_delimiters=False)
-                self.rebuild()
-        dlg.destroy()
+    def update_dots(self):
+        blob = get_proc_blob()
+        for dot, idx in self.dots:
+            keys = [it.get("key", "") for it in self.groups[idx]["items"] if it.get("key")]
+            active = any(k.lower() in blob for k in keys)
+            sc = dot.get_style_context()
+            if active:
+                sc.add_class("dock-dot-on")
+            else:
+                sc.remove_class("dock-dot-on")
+        return True
 
-    def on_item_rclick(self, widget, event, idx, files, name):
-        if event.button == 3:
-            path = files[idx]
-            menu = Gtk.Menu()
-            if idx > 0:
-                mi_up = Gtk.MenuItem(label="⬅ Переместить влево")
-                mi_up.connect("activate", lambda _: self.move_item(files, idx, -1))
-                menu.append(mi_up)
-            if idx < len(files) - 1:
-                mi_dn = Gtk.MenuItem(label="➡ Переместить вправо")
-                mi_dn.connect("activate", lambda _: self.move_item(files, idx, 1))
-                menu.append(mi_dn)
-            mi_ico = Gtk.MenuItem(label=f"🖼 Сменить иконку для «{name}»…")
-            mi_ico.connect("activate", lambda _: self.on_change_icon(path))
-            menu.append(mi_ico)
-            mi = Gtk.MenuItem(label=f"✖ Убрать «{name}» из дока")
-            mi.connect("activate", lambda _: (os.remove(path) if os.path.exists(path) else None, reindex_files(), self.rebuild()))
+    def on_group_click(self, widget, idx):
+        grp = self.groups[idx]
+        blob = get_proc_blob()
+        menu = Gtk.Menu()
+        hdr = Gtk.MenuItem(label=grp["title"])
+        hdr.set_sensitive(False)
+        menu.append(hdr)
+        menu.append(Gtk.SeparatorMenuItem())
+
+        for it in grp["items"]:
+            mark = "● " if it.get("key", "").lower() in blob else "  "
+            mi = Gtk.MenuItem(label=f"{mark}{it['name']}")
+            mi.connect("activate", lambda _, c=it["cmd"]: subprocess.Popen(f"setsid -f {c} >/dev/null 2>&1", shell=True))
             menu.append(mi)
-            menu.show_all()
-            menu.popup_at_pointer(event)
-            return True
-        return False
 
-    def add_desktop_file(self, src_path):
-        if os.path.isfile(src_path) and src_path.endswith(".desktop"):
-            dst = os.path.join(DOCK_DIR, f"99-{os.path.basename(src_path)}")
-            shutil.copy2(src_path, dst)
-            reindex_files()
-            self.rebuild()
+        menu.append(Gtk.SeparatorMenuItem())
+        mi_add = Gtk.MenuItem(label="+ Добавить программу...")
+        mi_add.connect("activate", lambda _: self.add_item_dialog(idx))
+        menu.append(mi_add)
 
-    def on_drop(self, widget, context, x, y, data, info, time):
-        uris = data.get_uris()
-        if uris:
-            for u in uris:
-                self.add_desktop_file(unquote(urlparse(u).path))
-        else:
-            for ln in (data.get_text() or "").strip().splitlines():
-                p = unquote(urlparse(ln.strip()).path) if ln.startswith("file://") else ln.strip()
-                self.add_desktop_file(p)
+        if grp["items"]:
+            del_sub = Gtk.Menu()
+            for it_idx, it in enumerate(grp["items"]):
+                d_mi = Gtk.MenuItem(label=f"✕ {it['name']}")
+                d_mi.connect("activate", lambda _, ii=it_idx: self.remove_item(idx, ii))
+                del_sub.append(d_mi)
+            mi_del = Gtk.MenuItem(label="Удалить из группы")
+            mi_del.set_submenu(del_sub)
+            menu.append(mi_del)
 
-    def on_add_dialog(self, _):
-        dlg = Gtk.AppChooserDialog(parent=self, flags=0, content_type="application/octet-stream")
-        dlg.set_heading("Выберите программу для добавления в док")
+        menu.show_all()
+        menu.popup_at_widget(widget, Gdk.Gravity.NORTH, Gdk.Gravity.SOUTH, None)
+
+    def remove_item(self, grp_idx, it_idx):
+        self.groups[grp_idx]["items"].pop(it_idx)
+        save_groups(self.groups)
+        self.update_dots()
+
+    def add_item_dialog(self, grp_idx):
+        dlg = Gtk.Dialog(title=f"Добавить в «{self.groups[grp_idx]['title']}»", parent=self, flags=0)
+        dlg.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OK, Gtk.ResponseType.OK)
+        dlg.set_default_size(400, 170)
+        box = dlg.get_content_area()
+        box.set_spacing(8)
+        box.set_margin_top(10)
+        box.set_margin_bottom(10)
+        box.set_margin_start(12)
+        box.set_margin_end(12)
+
+        e_name = Gtk.Entry()
+        e_name.set_placeholder_text("Название программы")
+        e_cmd = Gtk.Entry()
+        e_cmd.set_placeholder_text("Команда или путь к скрипту")
+        btn_pick = Gtk.Button(label="Выбрать из установленных программ...")
+
+        def pick_app(_):
+            adlg = Gtk.AppChooserDialog(parent=dlg, flags=0, content_type="application/octet-stream")
+            if adlg.run() == Gtk.ResponseType.OK:
+                info = adlg.get_app_info()
+                if info:
+                    e_name.set_text(info.get_name() or "")
+                    e_cmd.set_text((info.get_commandline() or "").split("%")[0].strip())
+            adlg.destroy()
+
+        btn_pick.connect("clicked", pick_app)
+        box.pack_start(btn_pick, False, False, 0)
+        box.pack_start(e_name, False, False, 0)
+        box.pack_start(e_cmd, False, False, 0)
+        dlg.show_all()
+
         if dlg.run() == Gtk.ResponseType.OK:
-            app_info = dlg.get_app_info()
-            if app_info and hasattr(app_info, "get_filename") and app_info.get_filename():
-                self.add_desktop_file(app_info.get_filename())
-            elif app_info:
-                ico = app_info.get_icon().to_string() if app_info.get_icon() else "application-x-executable"
-                with open(os.path.join(DOCK_DIR, "99-custom.desktop"), "w", encoding="utf-8") as f:
-                    f.write(f"[Desktop Entry]\nType=Application\nName={app_info.get_name()}\nIcon={ico}\nExec={app_info.get_commandline()}\n")
-                reindex_files()
-                self.rebuild()
+            nm, cm = e_name.get_text().strip(), e_cmd.get_text().strip()
+            if nm and cm:
+                parts = cm.split()
+                key = os.path.basename(parts[0]).replace(".py", "").replace(".sh", "") if parts else nm.lower()
+                self.groups[grp_idx]["items"].append({"name": nm, "cmd": cm, "key": key})
+                save_groups(self.groups)
+                self.update_dots()
         dlg.destroy()
-
-    def on_drag_win(self, widget, event):
-        if event.button == 1 and (event.state & Gdk.ModifierType.MOD1_MASK):
-            self.begin_move_drag(event.button, int(event.x_root), int(event.y_root), event.time)
 
 if __name__ == "__main__":
     w = DockDesklet()

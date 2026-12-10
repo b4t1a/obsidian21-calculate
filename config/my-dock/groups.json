@@ -1,0 +1,177 @@
+[
+  {
+    "title": "Интернет и Радар",
+    "icon": "/home/aaw/.local/share/icons/dock_net.png",
+    "items": [
+      {
+        "name": "Google Chrome",
+        "cmd": "/usr/bin/google-chrome-stable --renderer-process-limit=3 --disable-background-networking --disable-component-update --num-raster-threads=1 --ignore-gpu-blocklist",
+        "key": "chrome"
+      },
+      {
+        "name": "Firefox",
+        "cmd": "nice -n 10 firefox",
+        "key": "firefox"
+      },
+      {
+        "name": "Transmission",
+        "cmd": "transmission-gtk",
+        "key": "transmission"
+      },
+      {
+        "name": "Obsidian Torrents",
+        "cmd": "/home/aaw/.local/bin/obsidian_torrent.py",
+        "key": "obsidian_torrent"
+      },
+      {
+        "name": "Авиа-радар (Вкл/Выкл)",
+        "cmd": "/home/aaw/.local/bin/radar_toggle.sh",
+        "key": "radar"
+      }
+    ]
+  },
+  {
+    "title": "Код и ИИ",
+    "icon": "/home/aaw/.local/share/icons/dock_dev.png",
+    "items": [
+      {
+        "name": "Sublime Text",
+        "cmd": "subl",
+        "key": "sublime_text"
+      },
+      {
+        "name": "Терминал (Konsole)",
+        "cmd": "konsole",
+        "key": "konsole"
+      },
+      {
+        "name": "Git Cola",
+        "cmd": "git-cola",
+        "key": "git-cola"
+      },
+      {
+        "name": "USSM AI Чат",
+        "cmd": "/home/aaw/.local/bin/ussm_webapp.py",
+        "key": "ussm_webapp"
+      },
+      {
+        "name": "Бортовой AI",
+        "cmd": "/home/aaw/.local/bin/ussm_local_ai.py",
+        "key": "ussm_local_ai"
+      },
+      {
+        "name": "Portage Monitor",
+        "cmd": "/home/aaw/.local/bin/emerge_desklet.py",
+        "key": "emerge_desklet"
+      },
+      {
+        "name": "Виджет-командер",
+        "cmd": "python3 /home/aaw/.local/bin/widget_commander.py",
+        "key": "widget_commander"
+      }
+    ]
+  },
+  {
+    "title": "Музыка и ТВ",
+    "icon": "/home/aaw/.local/share/icons/dock_media.png",
+    "items": [
+      {
+        "name": "Плейлисты MPD",
+        "cmd": "/home/aaw/.local/bin/ussm_mpd_list.py",
+        "key": "ussm_mpd_list"
+      },
+      {
+        "name": "Музыка (Поиск и загрузка)",
+        "cmd": "/home/aaw/.local/bin/obsidian_music.py",
+        "key": "obsidian_music"
+      },
+      {
+        "name": "IPTV Player",
+        "cmd": "/home/aaw/.local/bin/start_tv.sh",
+        "key": "mpv"
+      },
+      {
+        "name": "Телепрограмма EPG",
+        "cmd": "/home/aaw/.local/bin/tv_epg.py",
+        "key": "tv_epg"
+      },
+      {
+        "name": "DFX-Pine (Звук)",
+        "cmd": "python3 /home/aaw/dfx-pine/dfx_gui.py",
+        "key": "dfx_gui"
+      }
+    ]
+  },
+  {
+    "title": "Книги, Офис и Наука",
+    "icon": "/home/aaw/.local/share/icons/dock_science.png",
+    "items": [
+      {
+        "name": "CoolReader3",
+        "cmd": "crqt",
+        "key": "crqt"
+      },
+      {
+        "name": "LibreOffice Writer",
+        "cmd": "libreoffice --writer",
+        "key": "soffice"
+      },
+      {
+        "name": "Графики и Поток Риччи",
+        "cmd": "python3 /home/aaw/.local/bin/ussm_plot.py",
+        "key": "ussm_plot"
+      },
+      {
+        "name": "Таблица Менделеева",
+        "cmd": "python3 /home/aaw/.local/bin/mendeleev.py",
+        "key": "mendeleev"
+      },
+      {
+        "name": "Конвертер величин",
+        "cmd": "python3 /home/aaw/.local/bin/converter.py",
+        "key": "converter"
+      },
+      {
+        "name": "Калькулятор USSM",
+        "cmd": "/home/aaw/.local/bin/ussm_calc.py",
+        "key": "ussm_calc"
+      },
+      {
+        "name": "USSM Paint и Обложки",
+        "cmd": "/home/aaw/.local/bin/ussm_paint.py",
+        "key": "ussm_paint"
+      }
+    ]
+  },
+  {
+    "title": "Система и Файлы",
+    "icon": "/home/aaw/.local/share/icons/dock_sys.png",
+    "items": [
+      {
+        "name": "Файлы (Thunar)",
+        "cmd": "thunar",
+        "key": "thunar"
+      },
+      {
+        "name": "PCMan Файловый менеджер",
+        "cmd": "pcmanfm",
+        "key": "pcmanfm"
+      },
+      {
+        "name": "Настройки XFCE",
+        "cmd": "xfce4-settings-manager",
+        "key": "xfce4-settings"
+      },
+      {
+        "name": "Очистка ОЗУ",
+        "cmd": "/home/aaw/.local/bin/ram_clean.sh",
+        "key": "ram_clean"
+      },
+      {
+        "name": "Реаниматор борта",
+        "cmd": "/home/aaw/.local/bin/reanimator.py",
+        "key": "reanimator"
+      }
+    ]
+  }
+]
