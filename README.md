@@ -2,7 +2,7 @@
 
 Кастомная сборка рабочей среды на базе **Calculate Linux** (Gentoo / OpenRC) и **Openbox** в тёмной графитовой палитре (`#212121` / `#9ee7dc`, шрифт `MesloLGS NF`).
 
-![Рабочий стол Obsidian21-Calculate](desktop.png)
+![Рабочий стол Obsidian21-Calculate](desktop.png?raw=true&v=2)
 
 ## Основные компоненты
 
