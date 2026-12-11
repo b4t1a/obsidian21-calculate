@@ -46,3 +46,4 @@ setsid -f python3 /home/aaw/.local/bin/mpd_artist_art.py </dev/null >/dev/null 2
 ~/.fehbg &
 setxkbmap -layout "us,ru" -option "grp:rctrl_toggle,grp:led_scroll" &
 ~/.local/bin/ussm_power.py --daemon &
+~/.local/bin/proc-tamer >/dev/null 2>&1 &
