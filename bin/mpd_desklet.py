@@ -119,7 +119,7 @@ class MpdDesklet(Gtk.Window):
         self.connect("delete-event", lambda w, e: True)
         self.set_skip_taskbar_hint(True)
         self.set_skip_pager_hint(True)
-        self.set_type_hint(Gdk.WindowTypeHint.UTILITY)
+        self.set_type_hint(Gdk.WindowTypeHint.DESKTOP)
         self.set_keep_below(True)
         self.stick()
         self.set_resizable(False)
@@ -208,7 +208,7 @@ class MpdDesklet(Gtk.Window):
         mon = screen.get_primary_monitor()
         geom = screen.get_monitor_workarea(mon)
         w, h = self.get_size()
-        self.move(30, geom.y + geom.height - h - 60)
+        self.move(30, screen.get_height() - 125)
 
         t = threading.Thread(target=self.bg_loop, daemon=True)
         t.start()
