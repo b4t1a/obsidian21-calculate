@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Реаниматор борта
+Comment=Восстановление звука, Bluetooth, tint2 и десклетов
+Icon=/home/aaw/icons eXtreme/Icon_102_256x256-24.png
+Exec=/home/aaw/.local/bin/reanimator.py
+Categories=System;Utility;
+

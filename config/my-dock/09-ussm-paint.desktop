@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=USSM Paint и Обложки
+Comment=Редактор с удалением фона и вшивкой обложек в треки MPD
+Exec=/home/aaw/.local/bin/ussm_paint.py
+Icon=applications-graphics
+Terminal=false
+Categories=Graphics;AudioVideo;
+StartupNotify=false

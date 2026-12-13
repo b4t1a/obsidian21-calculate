@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Portage Monitor
+Comment=Монитор сборки пакетов Calculate / Portage
+Icon=/home/aaw/.local/share/icons/obsidian-portage.png
+Exec=/home/aaw/.local/bin/emerge_desklet.py
+Categories=System;Monitor;

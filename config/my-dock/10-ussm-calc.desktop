@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Калькулятор USSM
+Comment=Быстрый калькулятор в стиле Void Dracula
+Exec=/home/aaw/.local/bin/ussm_calc.py
+Icon=accessories-calculator
+Terminal=false
+Categories=Utility;Calculator;
+StartupNotify=false

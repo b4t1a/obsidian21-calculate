@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Музыка (Поиск и загрузка)
+Comment=Поиск, предпрослушка и загрузка треков в MPD
+Exec=/home/aaw/.local/bin/obsidian_music.py
+Icon=/home/aaw/.local/share/icons/obsidian-music.png
+Terminal=false
+Categories=AudioVideo;Audio;

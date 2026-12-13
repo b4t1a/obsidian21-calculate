@@ -45,9 +45,19 @@
         "key": "konsole"
       },
       {
+        "name": "Терминал (Kitty)",
+        "cmd": "kitty",
+        "key": "kitty"
+      },
+      {
         "name": "Git Cola",
         "cmd": "git-cola",
         "key": "git-cola"
+      },
+      {
+        "name": "GitHub Командер",
+        "cmd": "python3 /home/aaw/.local/bin/obsidian21_github.py",
+        "key": "github"
       },
       {
         "name": "USSM AI Чат",

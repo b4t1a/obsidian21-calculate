@@ -90,7 +90,7 @@ taskbar_name_active_font_color = #ffffff 100
 
 #--- Avatar Button ---
 button = new
-button_icon = /home/aaw/gentoo-logo.png
+button_icon = /home/aaw/.local/share/icons/penguin-menu.png
 button_max_icon_size = 28
 button_tooltip = Командор // ЛКМ: Виджет-командер | ПКМ: Пульт питания
 button_background_id = 0

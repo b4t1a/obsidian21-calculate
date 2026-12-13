@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Терминал
+Icon=/home/aaw/Изображения/conemu64.png
+Exec=konsole
+

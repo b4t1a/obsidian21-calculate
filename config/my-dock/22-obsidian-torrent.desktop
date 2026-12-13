@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Obsidian Torrents
+Exec=/home/aaw/.local/bin/obsidian_torrent.py
+Icon=/home/aaw/.local/share/icons/obsidian-torrent.png
+Terminal=false

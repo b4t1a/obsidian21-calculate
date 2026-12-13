@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox
+Icon=/home/aaw/Изображения/icon_010.png
+Exec=nice -n 10 firefox
+

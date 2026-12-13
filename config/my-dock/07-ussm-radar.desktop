@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Авиа-радар (Вкл/Выкл)
+Comment=Включить или выключить радар самолётов и судов
+Exec=/home/aaw/.local/bin/radar_toggle.sh
+Icon=/home/aaw/icons eXtreme/Icon_171_256x256-24.png
+Terminal=false
+Categories=Utility;Network;
+StartupNotify=false
+

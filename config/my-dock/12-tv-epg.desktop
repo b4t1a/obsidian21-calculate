@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Телепрограмма EPG
+Comment=Программа передач с прогресс-барами и запуском в mpv
+Exec=/home/aaw/.local/bin/tv_epg.py
+Icon=video-television
+Categories=AudioVideo;TV;
+Terminal=false

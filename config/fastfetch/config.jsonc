@@ -1,0 +1,36 @@
+{
+  "$schema": "https://github.com",
+  "modules": [
+    "title",
+    "separator",
+    {
+      "type": "os",
+      "format": "Solo 𝄞 Gentoo based on Calculate Linux [AOU USSM]"
+    },
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "display",
+    "wm",
+    "theme",
+    "icons",
+    "font",
+    "cursor",
+    "terminal",
+    "terminalfont",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    {
+      "type": "disk",
+      "folders": "/:/mnt/data"
+    },
+    "localip",
+    "locale",
+    "break",
+    "colors"
+  ]
+}

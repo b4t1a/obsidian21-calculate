@@ -5,6 +5,8 @@ from datetime import datetime, timezone, timedelta
 
 MSK = timezone(timedelta(hours=3))
 M3U_PATHS = [
+    os.path.expanduser("~/Новая папка333/super_tv_final/universal.m3u8"),
+    os.path.expanduser("~/.config/ussm-tv/universal.m3u8"),
     os.path.expanduser("~/super_tv_final/universal.m3u8"),
     os.path.expanduser("~/.config/tv_epg/channels.m3u"),
 ]
@@ -174,5 +176,101 @@ def sync_epg(force_download=False):
     os.replace(tmp_json, FAST_JSON)
     print(f"✅ EPG готов для {len(out)} из {len(sched)} каналов")
 
+
+def clean_logo_key(name):
+    s = re.sub(r"\([^)]*\)", " ", name.lower().replace("ё", "е"))
+    s = " " + re.sub(r"[^a-zа-я0-9]+", " ", s) + " "
+    for _ in range(3):
+        s = re.sub(r" (full hd|fhd|uhd|4k|hd|sd|orig|tv|тв|телеканал|канал) ", " ", s)
+    return re.sub(r"[^a-zа-я0-9]", "", s).replace("ь", "").replace("ъ", "")
+
+def sync_missing_logos():
+    icon_dirs = [
+        os.path.expanduser("~/.local/share/ussm-tv/my_logos"),
+        os.path.expanduser("~/.local/share/ussm-tv/icons"),
+        os.path.expanduser("~/Новая папка333/super_tv_final/my_logos"),
+        os.path.expanduser("~/Новая папка333/super_tv_final/icons"),
+    ]
+    save_dir = os.path.expanduser("~/.local/share/ussm-tv/icons")
+    os.makedirs(save_dir, exist_ok=True)
+
+    existing = set()
+    for d in icon_dirs:
+        if os.path.isdir(d):
+            for fn in os.listdir(d):
+                stem = os.path.splitext(fn)[0]
+                existing.add(clean_logo_key(stem))
+
+    # Собираем каналы и tvg-logo из M3U
+    channels = []
+    for m3u in M3U_PATHS:
+        if not os.path.isfile(m3u):
+            continue
+        with open(m3u, encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("#EXTINF:"):
+                    m_logo = re.search(r'tvg-logo="([^"]+)"', line)
+                    tvg_url = m_logo.group(1) if m_logo else ""
+                    ch_name = line.rsplit(",", 1)[-1].strip()
+                    if ch_name:
+                        channels.append((ch_name, tvg_url))
+
+    # Индексируем 4436 иконок из epg.xml.gz
+    xml_icons = {}
+    if os.path.isfile(EPG_CACHE):
+        try:
+            with gzip.open(EPG_CACHE, "rb") as f:
+                for _, el in ET.iterparse(f, events=("end",)):
+                    if el.tag == "channel":
+                        ic = el.find("icon")
+                        src = ic.get("src") if ic is not None else ""
+                        if src:
+                            for dn in el.findall("display-name"):
+                                if dn.text:
+                                    k = clean_logo_key(dn.text)
+                                    for ek in expand_keys(k):
+                                        xml_icons.setdefault(ek, src)
+                        el.clear()
+        except Exception:
+            pass
+
+    downloaded = 0
+    for ch_name, tvg_url in channels:
+        k = clean_logo_key(ch_name)
+        if not k:
+            continue
+        keys = expand_keys(k)
+        if any(ek in existing for ek in keys):
+            continue
+        url = tvg_url
+        if not url:
+            for ek in keys:
+                if ek in xml_icons:
+                    url = xml_icons[ek]
+                    break
+        if not url or not url.startswith("http"):
+            continue
+        ext = os.path.splitext(url.split("?")[0])[1].lower()
+        if ext not in (".png", ".jpg", ".jpeg", ".svg"):
+            ext = ".png"
+        dest = os.path.join(save_dir, k + ext)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=2) as resp:
+                data = resp.read()
+                if len(data) > 200:
+                    with open(dest, "wb") as out_f:
+                        out_f.write(data)
+                    existing.add(k)
+                    downloaded += 1
+        except Exception:
+            pass
+    if downloaded >= 25:
+            break
+    if downloaded:
+        print(f"🎨 Автоматически докачано новых логотипов: {downloaded}")
+
 if __name__ == "__main__":
     sync_epg(force_download=("--force" in sys.argv))
+    sync_missing_logos()

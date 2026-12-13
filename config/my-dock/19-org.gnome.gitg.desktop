@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Git Cola
+Name[ru]=Git Cola
+Comment=Git repository manager
+Exec=git-cola
+Icon=/home/aaw/Downloads/github_black_logo_icon_147128.png
+Terminal=false
+Categories=Development;RevisionControl;

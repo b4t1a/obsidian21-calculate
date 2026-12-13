@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Очистка ОЗУ
+Comment=Мгновенно освободить кэш оперативной памяти (2 ГБ RAM)
+Exec=/home/aaw/.local/bin/ram_clean.sh
+Icon=system-run
+Terminal=false
+Categories=System;Utility;
+StartupNotify=false

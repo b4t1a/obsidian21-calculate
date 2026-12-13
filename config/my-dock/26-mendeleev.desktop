@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Таблица Менделеева
+Exec=python3 /home/aaw/.local/bin/mendeleev.py
+Icon=applications-science

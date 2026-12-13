@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=USSM AI Чат
+Comment=Независимое окно AI-помощника без браузера
+Exec=/home/aaw/.local/bin/ussm_webapp.py
+Icon=/home/aaw/icons eXtreme/Icon_75_48x48-32.png
+Terminal=false
+Categories=Network;Utility;
+StartupNotify=false
+

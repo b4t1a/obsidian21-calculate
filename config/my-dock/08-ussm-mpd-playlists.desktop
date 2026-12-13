@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Плейлисты MPD
+Comment=Конструктор плейлистов MPD с чекбоксами и поиском
+Exec=/home/aaw/.local/bin/ussm_mpd_list.py
+Icon=multimedia-player
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupNotify=false

@@ -1,14 +1,19 @@
 #!/bin/sh
-PROJ="/media/Data-SSD/Obsidian21-Void"
+PROJ="$HOME/Obsidian21-Calculate"
+mkdir -p "$PROJ/bin" "$PROJ/config" "$PROJ/icons" "$PROJ/shell"
+
 for f in ~/.local/bin/*; do
     base=$(basename "$f")
     [ -f "$f" ] && [ ! -L "$f" ] || continue
     case "$base" in llama-cli|*.bak|*.bak2) continue ;; esac
-    cp "$f" "$PROJ/bin/"
+    cp -f "$f" "$PROJ/bin/"
 done
-cp -r ~/.config/tint2 ~/.config/my-dock ~/.config/jgmenu ~/.config/picom ~/.config/autostart "$PROJ/config/" 2>/dev/null || true
-cp ~/.config/picom.conf "$PROJ/config/" 2>/dev/null || true
-cp ~/.local/share/icons/obsidian-*.png "$PROJ/icons/" 2>/dev/null || true
+
+cp -rf ~/.config/tint2 ~/.config/my-dock ~/.config/jgmenu ~/.config/picom ~/.config/autostart ~/.config/fastfetch ~/.config/Thunar "$PROJ/config/" 2>/dev/null || true
+cp -f ~/.config/picom.conf "$PROJ/config/" 2>/dev/null || true
+cp -f ~/.config/kitty/kitty.conf "$PROJ/config/" 2>/dev/null || true
+cp -f ~/.zshrc ~/.p10k.zsh "$PROJ/shell/" 2>/dev/null || true
+cp -f ~/.local/share/icons/obsidian-*.png "$PROJ/icons/" 2>/dev/null || true
 cat /var/lib/portage/world > "$PROJ/pkglist.txt"
 
 cd "$PROJ" || exit 1
@@ -16,5 +21,5 @@ git add .
 if git diff --cached --quiet; then
     echo "Изменений нет — репозиторий на GitHub уже актуален."
 else
-    git commit -m "${1:-Update Obsidian21 configs and scripts}" && git push
+    git commit -m "${1:-Update Solo Gentoo / Obsidian21-Calculate configs and scripts}" && git push
 fi

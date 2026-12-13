@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=DFX-Pine
+Icon=/home/aaw/Изображения/Audio.png
+Exec=python3 /home/aaw/dfx-pine/dfx_gui.py
+

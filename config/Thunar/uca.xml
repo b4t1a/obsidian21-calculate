@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<actions>
+  <action>
+    <icon>utilities-terminal</icon>
+    <name>Open Terminal Here</name>
+    <submenu />
+    <unique-id>1780935164704777-1</unique-id>
+    <command>konsole --workdir %f</command>
+    <description>Example for a custom action</description>
+    <range />
+    <patterns>*</patterns>
+    <startup-notify />
+    <directories />
+  </action>
+  <action>
+    <icon>user-trash</icon>
+    <name>Уничтожить!</name>
+    <submenu />
+    <unique-id>1781028058716441-1</unique-id>
+    <command>rm -rf %F</command>
+    <description>Уничтожить!</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories />
+    <audio-files />
+    <image-files />
+    <other-files />
+    <text-files />
+    <video-files />
+  </action>
+  <action>
+    <icon />
+    <name>Копировать путь</name>
+    <submenu />
+    <unique-id>1782233822824007-1</unique-id>
+    <command>bash -c 'echo -n "%f" | xclip -selection clipboard'</command>
+    <description>Копировать полный путь к файлу в буфер</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories />
+    <audio-files />
+    <image-files />
+    <other-files />
+    <text-files />
+    <video-files />
+  </action>
+  <action>
+    <icon />
+    <name>Выпечь Энциклопедию</name>
+    <submenu />
+    <unique-id>1783526934090882-1</unique-id>
+    <command>konsole -e python3 /home/aaw/.Scripts/universal_publisher.py %F %d</command>
+    <description />
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories />
+    <text-files />
+  </action>
+  <action>
+    <icon />
+    <name>В размер 1280x800 (JPG)</name>
+    <submenu />
+    <unique-id>1784024691722297-1</unique-id>
+    <command>bash -c 'magick "%f" -resize 1280x800^ -gravity center -extent 1280x800 -quality 95 "%d/%n_1280x800.jpg" &amp;&amp; notify-send -i image-x-generic "Obsidian21" "Готово: %n_1280x800.jpg"'</command>
+    <description />
+    <range>*</range>
+    <patterns>*</patterns>
+    <image-files />
+  </action>
+  <action>
+    <icon />
+    <name>Видео в 1280x800 (MP4)</name>
+    <submenu />
+    <unique-id>1784024998086392-2</unique-id>
+    <command>bash -c 'ffmpeg -i "%f" -vf scale=1280:800 -c:v libx264 -crf 23 -c:a aac -b:a 128k "%d/%n_1280x800.mp4"'</command>
+    <description />
+    <range>*</range>
+    <patterns>*</patterns>
+    <video-files />
+  </action>
+  <action>
+    <icon />
+    <name>Конвертировать WebM в MP4</name>
+    <submenu />
+    <unique-id>1784025081124623-3</unique-id>
+    <command>bash -c 'ffmpeg -i "%f" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k "%d/%n.mp4"'</command>
+    <description />
+    <range>*</range>
+    <patterns>*</patterns>
+    <video-files />
+  </action>
+  <action>
+    <icon />
+    <name>Убить процесс файла!</name>
+    <submenu />
+    <unique-id>1784460125686546-1</unique-id>
+    <command>bash -c 'fuser -k -9 "%f"'</command>
+    <description />
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories />
+    <audio-files />
+    <image-files />
+    <other-files />
+    <text-files />
+    <video-files />
+  </action>
+  <action>
+    <icon />
+    <name>Сколько весит папка?</name>
+    <submenu />
+    <unique-id>1784460184934916-2</unique-id>
+    <command>bash -c 'size=$(du -sh "%f" | cut -f1); notify-send "Вес папки" "$size"'</command>
+    <description />
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories />
+  </action>
+  <action>
+    <icon />
+    <name>Зачистить пробелы в имени</name>
+    <submenu />
+    <unique-id>1784460294131420-3</unique-id>
+    <command>bash -c 'newname=$(echo "%n" | tr " " "_"); mv "%f" "%d/$newname"'</command>
+    <description />
+    <range>*</range>
+    <patterns>*</patterns>
+    <audio-files />
+    <image-files />
+    <text-files />
+    <video-files />
+  </action>
+  <action>
+    <icon />
+    <name>Поставить как обои Пепелаца</name>
+    <submenu />
+    <unique-id>1784471707088669-1</unique-id>
+    <command>bash -c 'feh --bg-fill "%f" &amp;&amp; notify-send -i preferences-desktop-wallpaper "Obsidian21" "Обои рабочего стола обновлены"'</command>
+    <description>Поставить картинку как обои рабочего стола (сохраняется при перезагрузке)</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <image-files />
+  </action>
+  <action>
+    <icon>system-run</icon>
+    <name>⚡ Сделать исполняемым (chmod +x)</name>
+    <unique-id>7891075920561090562</unique-id>
+    <command>chmod +x %F &amp;&amp; notify-send -i system-run "Thunar" "Права на запуск (+x) выданы"</command>
+    <description>⚡ Сделать исполняемым (chmod +x)</description>
+    <patterns>*</patterns>
+    <text-files />
+    <other-files />
+  </action>
+  <action>
+    <icon>emblem-readonly</icon>
+    <name>🔒 Защитить от удаления (chattr +i)</name>
+    <unique-id>3809083055663781267</unique-id>
+    <command>pkexec chattr +i %F &amp;&amp; notify-send -i emblem-readonly "Thunar" "Защита chattr +i включена"</command>
+    <description>🔒 Защитить от удаления (chattr +i)</description>
+    <patterns>*</patterns>
+    <directories />
+    <text-files />
+    <other-files />
+  </action>
+  <action>
+    <icon>emblem-default</icon>
+    <name>🔓 Снять защиту (chattr -i)</name>
+    <unique-id>6634214224762690845</unique-id>
+    <command>pkexec chattr -i %F &amp;&amp; notify-send -i emblem-default "Thunar" "Защита chattr -i снята"</command>
+    <description>🔓 Снять защиту (chattr -i)</description>
+    <patterns>*</patterns>
+    <directories />
+    <text-files />
+    <other-files />
+  </action>
+  <action>
+    <icon>system-search</icon>
+    <name>👁 Quick Look (Предпросмотр)</name>
+    <unique-id>7744112299</unique-id>
+    <command>/home/aaw/.local/bin/ussm_quicklook.py %f</command>
+    <description>Быстрый предпросмотр файла по Пробелу</description>
+    <patterns>*</patterns>
+    <directories />
+    <audio-files />
+    <image-files />
+    <other-files />
+    <text-files />
+    <video-files />
+  </action>
+</actions>

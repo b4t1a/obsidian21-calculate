@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Настройки
+Icon=/home/aaw/icons eXtreme/Icon_110_256x256-24.png
+Exec=xfce4-settings-manager
+

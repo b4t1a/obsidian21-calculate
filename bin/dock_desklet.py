@@ -9,7 +9,7 @@ CFG_FILE = f"{HOME}/.config/my-dock/groups.json"
 
 DEFAULT_GROUPS = [
     {"title": "Интернет и Радар", "icon": f"{ICONS}/dock_net.png", "items": [
-        {"name": "Google Chrome", "cmd": "/usr/bin/google-chrome-stable --renderer-process-limit=3 --disable-background-networking --disable-component-update --num-raster-threads=1 --ignore-gpu-blocklist", "key": "chrome"},
+        {"name": "Google Chrome", "cmd": "/usr/bin/google-chrome-stable --renderer-process-limit=3 --disable-background-networking --disable-component-update --num-raster-threads=1 --disable-gpu-compositing", "key": "chrome"},
         {"name": "Firefox", "cmd": "nice -n 10 firefox", "key": "firefox"},
         {"name": "Transmission", "cmd": "transmission-gtk", "key": "transmission"},
         {"name": "Obsidian Torrents", "cmd": f"{HOME}/.local/bin/obsidian_torrent.py", "key": "obsidian_torrent"},
@@ -18,7 +18,9 @@ DEFAULT_GROUPS = [
     {"title": "Код и ИИ", "icon": f"{ICONS}/dock_dev.png", "items": [
         {"name": "Sublime Text", "cmd": "subl", "key": "sublime_text"},
         {"name": "Терминал (Konsole)", "cmd": "konsole", "key": "konsole"},
+        {"name": "Терминал (Kitty)", "cmd": "kitty", "key": "kitty"},
         {"name": "Git Cola", "cmd": "git-cola", "key": "git-cola"},
+        {"name": "GitHub Командер", "cmd": f"python3 {HOME}/.local/bin/obsidian21_github.py", "key": "github"},
         {"name": "USSM AI Чат", "cmd": f"{HOME}/.local/bin/ussm_webapp.py", "key": "ussm_webapp"},
         {"name": "Бортовой AI", "cmd": f"{HOME}/.local/bin/ussm_local_ai.py", "key": "ussm_local_ai"},
         {"name": "Portage Monitor", "cmd": f"{HOME}/.local/bin/emerge_desklet.py", "key": "emerge_desklet"},

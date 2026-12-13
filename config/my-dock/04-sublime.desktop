@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Sublime Text
+Icon=/home/aaw/sublime_text.png
+Exec=subl

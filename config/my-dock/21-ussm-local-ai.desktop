@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Бортовой AI
+Comment=Автономный локальный нейро-мозг (офлайн)
+Exec=/home/aaw/.local/bin/ussm_local_ai.py
+Icon=/home/aaw/.local/share/icons/ussm-ai-brain.png
+Terminal=false
