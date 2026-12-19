@@ -1,0 +1,87 @@
+[mgr]
+cwd = { fg = "#ffd700", bold = true }
+
+hovered         = { fg = "#061a15", bg = "#f0c430", bold = true }
+preview_hovered = { underline = true }
+
+find_keyword  = { fg = "#061a15", bg = "#2ce6b8", bold = true }
+find_position = { fg = "#ffd700", bg = "reset", bold = true }
+
+marker_copied   = { fg = "#2ce6b8", bg = "#2ce6b8" }
+marker_cut      = { fg = "#ff6b6b", bg = "#ff6b6b" }
+marker_marked   = { fg = "#ffd700", bg = "#ffd700" }
+marker_selected = { fg = "#ffd700", bg = "#ffd700" }
+
+tab_active   = { fg = "#061a15", bg = "#2ce6b8", bold = true }
+tab_inactive = { fg = "#a3d9c9", bg = "#0b2922" }
+tab_width    = 1
+
+count_copied   = { fg = "#061a15", bg = "#2ce6b8" }
+count_cut      = { fg = "#061a15", bg = "#ff6b6b" }
+count_selected = { fg = "#061a15", bg = "#ffd700" }
+
+border_symbol = "|"
+border_style  = { fg = "#1d7a64" }
+
+[status]
+mode_normal = { fg = "#061a15", bg = "#2ce6b8", bold = true }
+mode_select = { fg = "#061a15", bg = "#ffd700", bold = true }
+mode_unset  = { fg = "#061a15", bg = "#ff6b6b", bold = true }
+
+progress_label  = { fg = "#ffffff", bold = true }
+progress_normal = { fg = "#2ce6b8", bg = "#0b2922" }
+progress_error  = { fg = "#ff6b6b", bg = "#0b2922" }
+
+permissions_t = { fg = "#2ce6b8" }
+permissions_r = { fg = "#ffd700" }
+permissions_w = { fg = "#ff6b6b" }
+permissions_x = { fg = "#4ade80" }
+permissions_s = { fg = "#649e8f" }
+
+[select]
+border   = { fg = "#2ce6b8" }
+active   = { fg = "#ffd700", bold = true }
+inactive = { fg = "#a3d9c9" }
+
+[input]
+border   = { fg = "#ffd700" }
+title    = { fg = "#2ce6b8", bold = true }
+value    = { fg = "#e6fff8" }
+selected = { reversed = true }
+
+[completion]
+border   = { fg = "#2ce6b8" }
+active   = { fg = "#061a15", bg = "#ffd700", bold = true }
+inactive = { fg = "#a3d9c9" }
+
+[tasks]
+border  = { fg = "#2ce6b8" }
+title   = { fg = "#ffd700", bold = true }
+hovered = { fg = "#ffd700", underline = true }
+
+[which]
+mask            = { bg = "#061a15" }
+cand            = { fg = "#2ce6b8", bold = true }
+rest            = { fg = "#649e8f" }
+desc            = { fg = "#ffd700" }
+separator       = " -> "
+separator_style = { fg = "#1d7a64" }
+
+[help]
+on      = { fg = "#2ce6b8", bold = true }
+run     = { fg = "#ffd700" }
+desc    = { fg = "#a3d9c9" }
+hovered = { reversed = true, bold = true }
+footer  = { fg = "#061a15", bg = "#2ce6b8" }
+
+[filetype]
+rules = [
+	{ mime = "image/*", fg = "#2ce6b8" },
+	{ mime = "{audio,video}/*", fg = "#ffd700" },
+	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,x-arj,cab}", fg = "#ff8c69" },
+	{ url = "*.apk", fg = "#ff8c69", bold = true },
+	{ url = "*.fb2*", fg = "#7ef9c6", bold = true },
+	{ mime = "application/pdf", fg = "#7ef9c6" },
+	{ url = "*.{py,cpp,c,h,hpp,qml,lua,sh}", fg = "#5eead4" },
+	{ url = "*/", fg = "#2ce6b8", bold = true }
+]

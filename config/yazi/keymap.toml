@@ -1,0 +1,4 @@
+[mgr]
+prepend_keymap = [
+    { on = [ "<A-v>" ], run = 'shell --orphan "/home/aaw/.local/bin/ussm_vault.py %s1"', desc = "Сейф" },
+]

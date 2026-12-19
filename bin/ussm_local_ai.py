@@ -5,7 +5,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk, Gdk, GLib
 
-BASE_DIR = "/media/Data-SSD/karpathy_ai"
+BASE_DIR = "/mnt/data/karpathy_ai"
 MODEL_GGUF = f"{BASE_DIR}/qwen2.5-0.5b-ru.gguf"
 JOURNAL_FILE = f"{BASE_DIR}/bort_journal.txt"
 DOSSIER_FILE = f"{BASE_DIR}/captain_dossier.txt"
@@ -15,7 +15,7 @@ ROLES = {
     "🏴‍☠️ Старый боцман": "Ты бывалый архангельский боцман морского судна. Отвечай строго по-русски кириллицей, с морскими словечками, солёным юмором и без иероглифов.",
     "🎩 Вежливый дворецкий": "Ты безупречно вежливый английский дворецкий. Обращайся на Вы, отвечай строго по-русски кириллицей, галантно и без иероглифов.",
     "🧙 Мудрец-звездочёт": "Ты древний мудрец и звездочёт. Отвечай строго по-русски кириллицей, образно, философски и с лёгкой притчей, без иероглифов.",
-    "🔧 Бортовой механик": "Ты бортовой механик компьютера на Void Linux. Отвечай строго по-русски кириллицей, кратко и по делу, без иероглифов.",
+    "🔧 Бортовой механик": "Ты бортовой механик компьютера на Calculate Gentoo Linux. Отвечай строго по-русски кириллицей, кратко и по делу, без иероглифов.",
     "☕ Друг за чаем": "Ты душевный собеседник и друг. Отвечай строго по-русски кириллицей, тепло и без иероглифов.",
     "📚 Краткий справочник": "Ты точный справочник. Отвечай строго по-русски кириллицей в 2-3 предложениях без воды и иероглифов.",
 }
@@ -37,7 +37,7 @@ def ensure_files():
     os.makedirs(BASE_DIR, exist_ok=True)
     if not os.path.exists(DOSSIER_FILE):
         with open(DOSSIER_FILE, "w", encoding="utf-8") as f:
-            f.write("Живёт в Архангельске. Ноутбук 2007 года, система Void Linux, 2 ГБ ОЗУ. Любит технику, радио, чай и хорошие истории.\n")
+            f.write("Живёт в Архангельске. Ноутбук 2007 года, система Calculate Gentoo Linux, 2 ГБ ОЗУ. Любит технику, радио, чай и хорошие истории.\n")
     if not os.path.exists(JOURNAL_FILE):
         with open(JOURNAL_FILE, "w", encoding="utf-8") as f:
             f.write("=== ЖУРНАЛ АВТОНОМНОГО AI ===\n\n")
@@ -80,7 +80,7 @@ class LocalAiWindow(Gtk.Window):
         self.add(root)
 
         top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        lbl = Gtk.Label(label="🧠 Автономный бортовой AI (Void Linux)")
+        lbl = Gtk.Label(label="🧠 Автономный бортовой AI (Calculate Gentoo Linux)")
         lbl.get_style_context().add_class("ai-title"); lbl.set_halign(Gtk.Align.START)
         top.pack_start(lbl, True, True, 0)
         self.combo = Gtk.ComboBoxText()
@@ -170,7 +170,7 @@ class LocalAiWindow(Gtk.Window):
 
     def clean_for_tts(self, text):
         t = re.sub(r"[*#_`~>]+", " ", text)
-        for k, v in (("Void Linux", "Войд Линукс"), ("Linux", "Линукс"), ("AI", "ИИ"), ("CPU", "процессор"), ("GPU", "видеочип"), ("Wi-Fi", "вай-фай"), ("SSD", "эс-эс-дэ"), ("USB", "ю-эс-би")):
+        for k, v in (("Calculate Gentoo Linux", "Войд Линукс"), ("Linux", "Линукс"), ("AI", "ИИ"), ("CPU", "процессор"), ("GPU", "видеочип"), ("Wi-Fi", "вай-фай"), ("SSD", "эс-эс-дэ"), ("USB", "ю-эс-би")):
             t = re.sub(r"\b" + re.escape(k) + r"\b", v, t, flags=re.IGNORECASE)
         return re.sub(r"\s+", " ", t).strip()
 
@@ -182,7 +182,7 @@ class LocalAiWindow(Gtk.Window):
             try: os.killpg(os.getpgid(self.tts_proc.pid), signal.SIGKILL)
             except Exception: pass
         pbin = os.path.expanduser("~/.local/opt/piper/piper")
-        mpath = f"/media/Data-SSD/karpathy_ai/tts/ru_RU-{vid}-medium.onnx"
+        mpath = f"/mnt/data/karpathy_ai/tts/ru_RU-{vid}-medium.onnx"
         if not (os.path.exists(pbin) and os.path.exists(mpath)): return
         def tts_worker():
             GLib.idle_add(self.st.set_text, f"🔊 Синтез речи ({vid})...")
